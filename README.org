@@ -70,9 +70,7 @@ ctest --preset clang-debug
 **Presetを使わない場合**
 
 #+begin_src sh
-cmake -S . -B build -G Ninja \
-  -DCMAKE_CXX_COMPILER=clang++ \
-  -DCMAKE_BUILD_TYPE=Debug
+cmake -S . -B build -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Debug
 cmake --build build
 ctest --test-dir build --output-on-failure
 ./build/differential_lab
@@ -129,6 +127,10 @@ tests/test_main.cpp                CTestで動かす自己完結テスト
 
 **注意:** 差分解析は学習・許可された演習対象だけに使ってください。このレポジトリの玩具暗号は教育用であり、実データや通信を守る目的では使えません。
 
+* AI支援について
+
+このリポジトリの初期構成、C++コード、テスト、CMake設定および説明文の作成には、AIアシスタント（Pipali）を利用しました。ビルドとテストは実行済みですが、暗号学的な正しさや安全性を保証するものではありません。内容の確認・採否・保守は人間のメンテナが行います。
+
 * ライセンス
 
-現時点ではライセンスを指定していません。公開・再利用を考える段階で、コードのライセンスと引用する教材の著作権・利用条件を確認して決めます。
+本リポジトリのコードおよび説明文にはMIT Licenseを適用します。詳細は [[file:LICENSE][LICENSE]] を参照してください。参考資料から転載した内容がある場合は、その著作権・利用条件を別途確認してください。
