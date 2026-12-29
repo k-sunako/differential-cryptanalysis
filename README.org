@@ -25,11 +25,11 @@
 - 本レポジトリはC++とCMakeで構成し、インストール済みClangで利用できる最新のC++言語モードを選ぶ。
 - 現在の環境で確認したバージョンはClang 23.1.7、CMake 4.5.1。Clangは =-std=c++26= を受け付けるため、CMakeのC++標準をC++26に設定している。C++26は実装・標準ライブラリによって利用可能機能に差があるので、コードでは特定の新機能に依存しない。
 
-**学習方針:** 既存の小さな例を再現し、意味を説明できるようにしてから、条件を一つずつ変える。いきなり新しい攻撃を発明する必要はない。
+学習方針：既存の小さな例を再現し、意味を説明できるようにしてから、条件を一つずつ変える。いきなり新しい攻撃を発明する必要はない。
 
 * 現在のサンプル
 
-**玩具暗号**
+玩具暗号
 
 #+begin_example
 E(x) = S(x XOR k0) XOR k1
@@ -52,13 +52,13 @@ DDT[a][b] = #{ x | S(x) XOR S(x XOR a) = b }
 
 * ビルドと実行
 
-**必要なツール**
+必要なツール
 
 - CMake 3.25以上（C++26標準指定を認識するため）
 - Clang/Clang++。この環境ではClang 23.1.7を確認済み
 - Ninja（推奨）またはMake
 
-**推奨：ClangとNinjaのCMake Preset**
+推奨：ClangとNinjaのCMake Preset
 
 #+begin_src sh
 cmake --preset clang-debug
@@ -67,7 +67,7 @@ ctest --preset clang-debug
 ./build/clang-debug/differential_lab
 #+end_src
 
-**Presetを使わない場合**
+Presetを使わない場合
 
 #+begin_src sh
 cmake -S . -B build -G Ninja -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Debug
@@ -95,19 +95,19 @@ tests/test_main.cpp                CTestで動かす自己完結テスト
 
 * 学習リソース
 
-** 入門の実践編
+入門の実践編
 
 1. Henning Kopp, SCHUTZWERK, [[https://www.schutzwerk.com/en/blog/differential-cryptanalysis-1/][Differential Cryptanalysis, Part 1: Design of Modern Symmetric Ciphers]] — 暗号の部品、SPNの構造。
 2. [[https://www.schutzwerk.com/en/blog/differential-cryptanalysis-2/][Part 2: Differential Cryptanalysis of a Single-Round SPN]] — 4ビットの一段暗号、DDT、差分、鍵候補の絞り込み。まず本レポジトリと並べて読む。
 3. [[https://www.schutzwerk.com/en/blog/differential-cryptanalysis-3/][Part 3: Differential Cryptanalysis of a Multi-Round SPN]] — 9ビット玩具SPNで多段の差分特性と鍵回復へ進む。Pythonコードあり。
 4. [[https://github.com/maticstric/differential-cryptanalysis-tutorial][Differential Cryptanalysis Tutorial (GitHub Pagesとコード)]] — 4ビット例から16ビットSPNまでの別の実装例。補助資料としてコードを試す。
 
-** 丁寧な読み物
+丁寧な読み物
 
-- Howard M. Heys, [[https://www.engr.mun.ca/~howard/PAPERS/ldc_tutorial.pdf][A Tutorial on Linear and Differential Cryptanalysis]], *Cryptologia*, 26(3), 189–221, 2002. 差分解析だけを学ぶときは、まず§2と§4を読む。特に§4は16ビットSPN、DDT、多段特性、最終ラウンド部分鍵の推定を扱う。[[https://doi.org/10.1080/0161-110291890885][DOI]]。
+- Howard M. Heys, [[https://www.engr.mun.ca/~howard/PAPERS/ldc_tutorial.pdf][A Tutorial on Linear and Differential Cryptanalysis]], Cryptologia, 26(3), 189–221, 2002. 差分解析だけを学ぶときは、まず§2と§4を読む。特に§4は16ビットSPN、DDT、多段特性、最終ラウンド部分鍵の推定を扱う。[[https://doi.org/10.1080/0161-110291890885][DOI]]。
 - CrypTool 2の[[https://www.cryptool.org/en/ct2/][可視化教材]] — 差分パス探索や鍵回復を視覚的に見る候補。Windows向けデスクトップアプリなので必須ではない。
 
-** 今は後回しにすること
+今は後回しにすること
 
 - MD6の全ラウンド解析・差分耐性証明
 - SAT/SMTやMILPによる自動特性探索
@@ -125,7 +125,7 @@ tests/test_main.cpp                CTestで動かす自己完結テスト
 5. SCHUTZWERK Part 3またはHeys §4を再現する小さな多段SPNを追加する。
 6. 各拡張について、テスト・実験条件・参考文献をREADME.orgへ追記する。
 
-**注意:** 差分解析は学習・許可された演習対象だけに使ってください。このレポジトリの玩具暗号は教育用であり、実データや通信を守る目的では使えません。
+注意：差分解析は学習・許可された演習対象だけに使ってください。このレポジトリの玩具暗号は教育用であり、実データや通信を守る目的では使えません。
 
 * AI支援について
 
