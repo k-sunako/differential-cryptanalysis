@@ -58,32 +58,23 @@ DDT[a][b] = #{ x | S(x) XOR S(x XOR a) = b }
 - Clang/Clang++。この環境ではClang 23.1.7を確認済み
 - Ninja（推奨）またはMake
 
-**ClangとNinjaでビルド**
+**推奨：ClangとNinjaのCMake Preset**
+
+#+begin_src sh
+cmake --preset clang-debug
+cmake --build --preset clang-debug
+ctest --preset clang-debug
+./build/clang-debug/differential_lab
+#+end_src
+
+**Presetを使わない場合**
 
 #+begin_src sh
 cmake -S . -B build -G Ninja \
   -DCMAKE_CXX_COMPILER=clang++ \
   -DCMAKE_BUILD_TYPE=Debug
 cmake --build build
-#+end_src
-
-または、用意したCMake Presetを使います。
-
-#+begin_src sh
-cmake --preset clang-debug
-cmake --build --preset clang-debug
-ctest --preset clang-debug
-#+end_src
-
-**テスト**
-
-#+begin_src sh
 ctest --test-dir build --output-on-failure
-#+end_src
-
-**デモ**
-
-#+begin_src sh
 ./build/differential_lab
 #+end_src
 
